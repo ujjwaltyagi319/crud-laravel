@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UjjwaltyagiController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -22,3 +23,16 @@ require __DIR__.'/auth.php';
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+
+Route::middleware(['auth'])->group(function () {
+    Route::resource('ujjwaltyagi', UjjwalTyagiController::class);
+});
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware('auth');
